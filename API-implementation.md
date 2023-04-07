@@ -154,5 +154,5 @@ responses content example:
 |read_history|Description|
 |------------|-----------|
 |new|It's the first time this doc is shown in the results|
-|old|This doc was already listed previously but not viewed|
+|listed|This doc was already listed previously but not viewed|
 |viewed|This doc has already been opened|
