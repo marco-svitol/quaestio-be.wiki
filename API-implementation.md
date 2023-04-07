@@ -91,7 +91,8 @@ responses content example:
       },
       { "id" : "54325",
         "name" : "Teletrasportation"
-      }
+      },
+      ...
     ]
   }
 ]
