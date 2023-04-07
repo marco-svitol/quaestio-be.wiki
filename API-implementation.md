@@ -53,6 +53,14 @@ responses content example:
   }
 ]
 ```
+-------
+# Authorization
+## The auth key (aka API token) must be provided in the request's Header using the "Authorization" key and the Bearer token value. You may also want to add the "Accept" key to specify wich data type you are allowed to accept in the response: 
+
+            Authorization : "Bearer this_is_a_token",
+            Accept : 'application/json, application/pdf, application/jpeg, application/gif'
+##  _All the following methods require an authorization key_ :
+ ----------------
  # `GET` **/userprofile** : returns user's relevant data to prepare the search page
 
 parameters:
@@ -98,12 +106,6 @@ responses content example:
 ]
 
 ```
-|read_history|Description|
-|------------|-----------|
-|new|It's the first time this doc is shown in the results|
-|old|This doc was already listed previously but was never opened|
-|oldopened|This doc has already been opened|
-
  # `GET` **/search** : search patent documents
 
 parameters:
@@ -116,7 +118,7 @@ parameters:
 |pdfrom|starting date. Date format must match YYYYMMDD|
 |pdto|ending date. Format as above|
 
-One of pa or tecarea must be present. Other parameters are optional.
+\* One of pa or tecarea must be present. Other parameters are optional.
 
 responses:
 |Code|Description|
@@ -152,5 +154,5 @@ responses content example:
 |read_history|Description|
 |------------|-----------|
 |new|It's the first time this doc is shown in the results|
-|old|This doc was already listed previously but was never opened|
-|oldopened|This doc has already been opened|
+|old|This doc was already listed previously but not viewed|
+|viewed|This doc has already been opened|
