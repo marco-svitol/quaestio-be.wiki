@@ -14,7 +14,14 @@ responses:
 |401|Unauthorized|
 |400|Invalid or missing username or password|
 
+
 responses content:
-`[
-  `
-## 
+
+```
+[
+  {
+    "token": "12345678qwerty",
+    "refreshtoken": "qwerty12345678"
+  }
+]
+```
