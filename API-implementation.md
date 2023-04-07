@@ -4,8 +4,8 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|username(*)||
-|password(*)||
+|username*||
+|password*||
 
 responses:
 |Code|Description|
@@ -32,8 +32,8 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|userid|user id|
-|reftoken|refresh token|
+|userid*|user id|
+|reftoken*|refresh token|
 
 responses:
 |Code|Description|
@@ -48,11 +48,61 @@ responses content example:
 ```
 [
   {
-    "userid" : 423
+    "userid" : 423,
     "token" : "ssswww12345678"
   }
 ]
 ```
+ # `GET` **/userprofile** : returns user's relevant data to prepare the search page
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|userid*|patent's applicant|
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|400|Userid not valid|
+
+
+
+responses content example:
+
+```
+[
+  {
+    "userinfo" : {
+      "id" : 423,
+      "user_display_name" : "Marty McFly",
+      "quotawarning" : green
+    },
+    "pa_list" : [
+      "Emmett Brown",
+      "Einstein",
+      "Archimede"
+    ],
+    "tecarea_list" : [
+      {
+        "id" : "534223",
+        "name" : "Time travel machine"
+      },
+      { "id" : "54325",
+        "name" : "Teletrasportation"
+      }
+    ]
+  }
+]
+
+```
+|read_history|Description|
+|------------|-----------|
+|new|It's the first time this doc is shown in the results|
+|old|This doc was already listed previously but was never opened|
+|oldopened|This doc has already been opened|
+
  # `GET` **/search** : search patent documents
 
 parameters:
@@ -79,18 +129,22 @@ responses content example:
 
 ```
 [
-{
-		"invention_title" : "Time machine",
-		"doc_num" : "1234asd",
-		"inventor_name" : "Emmett Brown",
-		"date" : "25092020",
-		"ops_link" : "https://ops.abcd.com/doc/1234asd"
+  {
+    "userinfo" : {
+      "id" : 423,
+      "quotawarning" : green
+    },
+    "invention_title" : "Time machine",
+    "doc_num" : "1234asd",
+    "inventor_name" : "Emmett Brown",
+    "date" : "25092020",
+    "ops_link" : "https://ops.abcd.com/doc/1234asd",
     "read_history" : "new"
-	},
-	{
-	...
-	},
-	....
+  },
+  {
+    ...
+  },
+  ....
 ]
 
 ```
