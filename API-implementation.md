@@ -1,4 +1,4 @@
- `GET` **/login** : user authentication
+ ## `GET` **/login** : user authentication
 
 parameters:
 
