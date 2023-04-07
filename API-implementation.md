@@ -1,4 +1,4 @@
- ## `GET` **/login** : user authentication
+ # `GET` **/auth/login** : user authentication
 
 parameters:
 
@@ -20,13 +20,40 @@ responses content example:
 ```
 [
   {
-    "token": "12345678qwerty",
-    "refreshtoken": "qwerty12345678"
+    "userid" : 423
+    "token" : "12345678qwerty",
+    "reftoken" : "qwerty12345678"
   }
 ]
 ```
+ # `GET` **/auth/refreshtoken** : refresh api token key using the refresh token
 
- ## `GET` **/search** : search patent documents
+parameters:
+
+|Name|Description|
+|----|-----------|
+|userid|user id|
+|reftoken|refresh token|
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|401|Unauthorized|
+|400|Invalid or missing parameters|
+
+
+responses content example:
+
+```
+[
+  {
+    "userid" : 423
+    "token" : "ssswww12345678"
+  }
+]
+```
+ # `GET` **/search** : search patent documents
 
 parameters:
 
