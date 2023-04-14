@@ -82,8 +82,7 @@ responses content example:
 [
   {
     "userinfo" : {
-      "user_display_name" : "Marty McFly",
-      "quotawarning" : green
+      "user_display_name" : "Marty McFly"
     },
     "pa_list" : [
       "Emmett Brown",
