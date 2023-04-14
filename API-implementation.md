@@ -82,7 +82,6 @@ responses content example:
 [
   {
     "userinfo" : {
-      "id" : 423,
       "user_display_name" : "Marty McFly",
       "quotawarning" : green
     },
@@ -133,7 +132,6 @@ responses content example:
 [
   {
     "userinfo" : {
-      "id" : 423,
       "quotawarning" : green
     },
     "invention_title" : "Time machine",
