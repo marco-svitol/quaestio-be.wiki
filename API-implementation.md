@@ -48,7 +48,6 @@ responses content example:
 ```
 [
   {
-    "userid" : 423,
     "token" : "ssswww12345678"
   }
 ]
