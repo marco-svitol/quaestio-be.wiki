@@ -20,7 +20,7 @@ responses content example:
 ```
 [
   {
-    "userid" : 423
+    "uid" : 423
     "token" : "12345678qwerty",
     "reftoken" : "qwerty12345678"
   }
@@ -32,7 +32,7 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|userid*|user id|
+|uid*|user id|
 |reftoken*|refresh token|
 
 responses:
@@ -66,7 +66,7 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|userid*|patent's applicant|
+|uid*|user id|
 
 responses:
 |Code|Description|
