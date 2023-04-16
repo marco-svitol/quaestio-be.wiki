@@ -90,21 +90,21 @@ responses content example:
 	    "Emmett Brown",
 	    "Einstein",
 	    "Archimede"
-      ],
+	  ],
 	  "tecareas" : 
 	  [
 	    {
-          "id" : "534223",
-          "name" : "Time travel machine"
-        },
-        {
-		  "id" : "54325",
-          "name" : "Teletrasportation"
-        },
-        ...
-      ]
-	}
-  }
+              "id" : "534223",
+              "name" : "Time travel machine"
+            },
+            {
+	      "id" : "54325",
+              "name" : "Teletrasportation"
+            },
+            ...
+          ]
+      }
+   }
 ]
 
 ```
