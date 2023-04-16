@@ -82,14 +82,14 @@ responses content example:
 [
   {
     "userinfo" : {
-      "user_display_name" : "Marty McFly"
+      "displayname" : "Marty McFly"
     },
-    "pa_list" : [
+    "applicants" : [
       "Emmett Brown",
       "Einstein",
       "Archimede"
     ],
-    "tecarea_list" : [
+    "tecareas" : [
       {
         "id" : "534223",
         "name" : "Time travel machine"
