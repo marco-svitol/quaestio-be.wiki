@@ -85,21 +85,22 @@ responses content example:
       "displayname" : "Marty McFly"
     },
     "searchvalues": {
-		"applicants" : [
-		  "Emmett Brown",
-		  "Einstein",
-		  "Archimede"
-		],
-		"tecareas" : [
-		  {
-			"id" : "534223",
-			"name" : "Time travel machine"
-		  },
-		  { "id" : "54325",
-			"name" : "Teletrasportation"
-		  },
-		  ...
-		]
+	  "applicants" : [
+	  "Emmett Brown",
+	  "Einstein",
+	  "Archimede"
+      ],
+	  "tecareas" : [
+	    {
+          "id" : "534223",
+          "name" : "Time travel machine"
+        },
+        {
+		  "id" : "54325",
+          "name" : "Teletrasportation"
+        },
+        ...
+      ]
 	}
   }
 ]
