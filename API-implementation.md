@@ -134,21 +134,23 @@ responses content example:
 
 ```
 [
-  {
-    "userinfo" : {
-      "quotawarning" : green
+  "userinfo" : {
+    "quotawarning" : green
+  },
+  "docs" : {
+    {
+      "invention_title" : "Time machine",
+      "doc_num" : "1234asd",
+      "inventor_name" : "Emmett Brown",
+      "date" : "25092020",
+      "ops_link" : "https://ops.abcd.com/doc/1234asd",
+      "read_history" : "new"
     },
-    "invention_title" : "Time machine",
-    "doc_num" : "1234asd",
-    "inventor_name" : "Emmett Brown",
-    "date" : "25092020",
-    "ops_link" : "https://ops.abcd.com/doc/1234asd",
-    "read_history" : "new"
-  },
-  {
-    ...
-  },
-  ....
+    {
+      ...
+    },
+    ....
+  }
 ]
 
 ```
