@@ -114,6 +114,7 @@ parameters:
 
 |Name|Description|
 |----|-----------|
+|uid*|user id|
 |pa*|patent's applicant|
 |tecarea*|patent tech area|
 |txt|search text pattern|
