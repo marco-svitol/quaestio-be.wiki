@@ -140,10 +140,13 @@ responses content example:
   },
   "docs" : {
     {
+      "doc_num": "BR.112020019905.A2",
+      "type": "docdb",
       "invention_title" : "Time machine",
-      "doc_num" : "1234asd",
+      "date": "20210105",
+      "abstract": "A machine to travel in the past and in the future",
+      "applicant": "Emmmet INC.",
       "inventor_name" : "Emmett Brown",
-      "date" : "25092020",
       "ops_link" : "https://ops.abcd.com/doc/1234asd",
       "read_history" : "new"
     },
