@@ -135,10 +135,6 @@ responses content example:
 
 ```
 [
-  "userinfo" : {
-    "quotawarning" : green
-  },
-  "docs" : {
     {
       "doc_num": "BR.112020019905.A2",
       "type": "docdb",
@@ -154,7 +150,6 @@ responses content example:
       ...
     },
     ....
-  }
 ]
 
 ```
