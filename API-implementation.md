@@ -158,3 +158,29 @@ responses content example:
 |new|It's the first time this doc is shown in the results|
 |listed|This doc was already listed previously but not viewed|
 |viewed|This doc has already been opened|
+
+ ----------------
+ # `GET` **/opendoc** : returns user's relevant data to prepare the search page
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|uid*|user id|
+|doc_num|Document identification code|
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+
+responses content example:
+
+```
+[
+  {
+    "ops_link" : "https://ops.abcd.com/doc/1234asd"
+  }
+]
+
+```
