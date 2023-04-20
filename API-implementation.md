@@ -160,7 +160,7 @@ responses content example:
 |viewed|This doc has already been opened|
 
  ----------------
- # `GET` **/opendoc** : returns user's relevant data to prepare the search page
+ # `GET` **/opendoc** : returns URL to OPS original doc
 
 parameters:
 
