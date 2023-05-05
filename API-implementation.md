@@ -150,6 +150,37 @@ responses content example:
       ...
     },
     ....
+        {
+        "userinfo": {
+            "throttling-control": [
+                [
+                    "idle"
+                ],
+                [
+                    "images",
+                    "green:200"
+                ],
+                [
+                    "inpadoc",
+                    "green:60,"
+                ],
+                [
+                    "other",
+                    "green:1000,"
+                ],
+                [
+                    "retrieval",
+                    "green:200,"
+                ],
+                [
+                    "search",
+                    "green:30"
+                ]
+            ],
+            "individualquotaperhour-used": "541368",
+            "registeredquotaperweek-used": "1567113"
+        }
+    }
 ]
 
 ```
