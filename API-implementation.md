@@ -191,7 +191,7 @@ responses content example:
 |viewed|This doc has already been opened|
 
  ----------------
- # `GET` **/opendoc** : returns URL to OPS original doc
+ # `GET` **/opendoc** : returns URL to OPS original doc and list of available images (drawings)
 
 parameters:
 
@@ -210,8 +210,75 @@ responses content example:
 ```
 [
   {
-    "ops_link" : "https://ops.abcd.com/doc/1234asd"
+    "ops_link" : "https://ops.abcd.com/doc/1234asd",
+    "images_links" : [
+        {
+            "desc": "FullDocument",
+            "nofpages": "62",
+            "format": "pdf",
+            "link": "published-data/images/WO/2023064419/A1/fullimage"
+        },
+        {
+            "desc": "Drawing",
+            "nofpages": "6",
+            "format": "pdf",
+            "link": "published-data/images/WO/2023064419/A1/thumbnail"
+        },
+        {
+            "desc": "FirstPageClipping",
+            "nofpages": "1",
+            "format": "png",
+            "link": "published-data/images/WO/2023064419/PA/firstpage"
+        }
+        ...
+    ],
+    "userinfo": {
+        "throttling-control": [
+            [
+                "idle"
+            ],
+            [
+                "images",
+                "green:200"
+            ],
+            [
+                "inpadoc",
+                "green:60,"
+            ],
+            [
+                "other",
+                "green:1000,"
+            ],
+            [
+                "retrieval",
+                "green:200,"
+            ],
+            [
+                "search",
+                "green:30"
+            ]
+        ],
+        "individualquotaperhour-used": "278556",
+        "registeredquotaperweek-used": "6195630"
+     }
   }
 ]
 
 ```
+ ----------------
+ # `GET` **/firstpageClipping** : returns the modal image
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|uid*|user id|
+|fpcImage* |link to the image as it was provided by the _opendoc_ API. `i.e.: published-data/images/WO/2023064419/PA/firstpage` |
+|fpcImageFormat*|format of the image : png, jpg, pdf, tiff. Should match the format specified by the response of _opendoc_
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+
+response: a **binary stream** of data containing the image data.
