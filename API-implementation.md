@@ -86,7 +86,8 @@ responses content example:
 [
   {
     "userinfo" : {
-      "displayname" : "Marty McFly"
+      "displayname" : "Marty McFly",
+      "logopath": "https://pics.net/mypics/logo.jpg"
     },
     "searchvalues": {
 	  "applicants" : 
