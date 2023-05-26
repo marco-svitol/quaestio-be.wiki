@@ -252,6 +252,7 @@ parameters:
 |beginRange|if not specified, at most 50 documents will be sent as a result. If specified, the results will be sent in set of ResultsPerPage** starting from beginRange. This is used for pagination.|
 
 \* One of pa or tecarea must be present. Other parameters are optional.
+
 \** ResultsPerPage is currently 12. In future versions will be customizable per user.
 The response is the same as API v1 but with the new section "results_info" :
 
