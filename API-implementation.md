@@ -152,7 +152,7 @@ responses content example:
 ]
 ```
  # `GET` **/search** : search patent documents
-version: 1
+version: 1 (deprecated)
 
 parameters:
 
