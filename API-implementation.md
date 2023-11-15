@@ -63,7 +63,7 @@ responses content example:
             Accept : 'application/json, application/pdf, application/jpeg, application/gif'
 ##  _All the following methods require an authorization key_ :
  ----------------
-~~ # `GET` **/userprofile** : returns user's relevant data to prepare the search page ~~
+ # <strike>`GET` **/userprofile** : returns user's relevant data to prepare the search page<strike>
 version: 1 (deprecated)
 
 parameters:
@@ -151,7 +151,7 @@ responses content example:
     }
 ]
 ```
- ~~ # `GET` **/search** : search patent documents ~~
+ # <strike>`GET` **/search** : search patent documents<strike>
 version: 1 (deprecated)
 
 parameters:
