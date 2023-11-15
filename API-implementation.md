@@ -64,7 +64,7 @@ responses content example:
 ##  _All the following methods require an authorization key_ :
  ----------------
  # `GET` **/userprofile** : returns user's relevant data to prepare the search page
-version: 1
+version: 1 (deprecated)
 
 parameters:
 
