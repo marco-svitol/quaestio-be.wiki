@@ -23,7 +23,7 @@ responses content example:
 [
   {
     "uid" : 423
-    "token" : "12345678qwerty",
+    "token" : "12345678qwertykl",
     "reftoken" : "qwerty12345678"
   }
 ]
