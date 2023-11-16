@@ -1,6 +1,6 @@
- # `GET` **/auth/login** : user authentication
+ # <strike>`GET` **/auth/login** : user authentication</strike>
 
-version: 1
+version: 1 (deprecated)
 
 parameters:
 
@@ -8,6 +8,38 @@ parameters:
 |----|-----------|
 |username*||
 |password*||
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|401|Unauthorized|
+|400|Invalid or missing username or password|
+
+
+responses content example:
+
+```
+[
+  {
+    "uid" : 423
+    "token" : "12345678qwertykl",
+    "reftoken" : "qwerty12345678"
+  }
+]
+```
+ # `POST` **/auth/login** : user authentication
+
+version: 2
+
+## Parameters
+body* :
+```
+{
+    "username" : gozer
+    "password" : thegozerian
+}
+```
 
 responses:
 |Code|Description|
