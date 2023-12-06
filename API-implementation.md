@@ -1,108 +1,16 @@
- # <strike>`GET` **/auth/login** : user authentication</strike>
 
-version: 1 (deprecated)
-
-parameters:
-
-|Name|Description|
-|----|-----------|
-|username*||
-|password*||
-
-responses:
-|Code|Description|
-|----|-----------|
-|200|Ok|
-|401|Unauthorized|
-|400|Invalid or missing username or password|
-
-
-responses content example:
-
-```
-[
-  {
-    "uid" : 423
-    "token" : "12345678qwertykl",
-    "reftoken" : "qwerty12345678"
-  }
-]
-```
- # `POST` **/auth/login** : user authentication
-
-version: 2
-
-## Parameters
-body* :
-```
-{
-    "username" : gozer
-    "password" : thegozerian
-}
-```
-
-responses:
-|Code|Description|
-|----|-----------|
-|200|Ok|
-|401|Unauthorized|
-|400|Invalid or missing username or password|
-
-
-responses content example:
-
-```
-[
-  {
-    "uid" : 423
-    "token" : "12345678qwertykl",
-    "reftoken" : "qwerty12345678"
-  }
-]
-```
- # `GET` **/auth/refreshtoken** : refresh api token key using the refresh token
-version: 1
-
-parameters:
-
-|Name|Description|
-|----|-----------|
-|uid*|user id|
-|reftoken*|refresh token|
-
-responses:
-|Code|Description|
-|----|-----------|
-|200|Ok|
-|401|Unauthorized|
-|400|Invalid or missing parameters|
-
-
-responses content example:
-
-```
-[
-  {
-    "token" : "ssswww12345678"
-  }
-]
-```
--------
 # Authorization
-## The auth key (aka API token) must be provided in the request's Header using the "Authorization" key and the Bearer token value. You may also want to add the "Accept" key to specify wich data type you are allowed to accept in the response: 
+We use an external identity provider -currently Auth0- who provides the Access token that must be provided in any request's Header using the "Authorization" key. 
 
-            Authorization : "Bearer this_is_a_token",
+You may want to add the "Accept" key to specify wich data type you are allowed to accept in the response: 
+
             Accept : 'application/json, application/pdf, application/jpeg, application/gif'
-##  _All the following methods require an authorization key_ :
+
  ----------------
  # `GET` **/userprofile** : returns user's relevant data to prepare the search page
  version: 2
 
-parameters:
-
-|Name|Description|
-|----|-----------|
-|uid*|user id|
+parameters: ---
 
 responses:
 |Code|Description|
@@ -152,19 +60,14 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|uid*|user id|
 |pa*|patent's applicant id|
-|tecarea*|patent tech area id|
+|tecarea|patent tech area id|
 |txt|search text pattern|
 |pdfrom|starting date. Date format must match YYYYMMDD|
 |pdto|ending date. Format as above|
-|beginRange**|<strike>if not specified, at most 50 documents will be sent as a result. If specified, the results will be sent in set of ResultsPerPage** starting from beginRange. This is used for pagination.</strike>|
 
-\* One of pa or tecarea must be present. Other parameters are optional.
 
-\** Feature currently not implemented 
-
-ResultsPerPage is currently 12. In future versions will be customizable per user.
+\* must be present, others are optional.
 
 
 responses:
@@ -253,7 +156,6 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|uid*|user id|
 |doc_num|Document identification code|
 
 responses:
@@ -329,7 +231,6 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|uid*|user id|
 |fpcImage* |link to the image as it was provided by the _opendoc_ API. `i.e.: published-data/images/WO/2023064419/PA/firstpage` |
 |fpcImageFormat*|format of the image : png, jpg, pdf, tiff. Should match the format specified by the response of _opendoc_
 
@@ -339,3 +240,18 @@ responses:
 |200|Ok|
 
 response: a **binary stream** of data containing the image data.
+----------------
+ # `PUT` **/bookmark** : bookmark the document
+version: 2
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|doc_num|Document identification code|
+|bookmark|1 set bookmark, 0 removes bookmark
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
