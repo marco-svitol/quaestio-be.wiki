@@ -53,6 +53,7 @@ responses:
     }
 ]
 ```
+<a name="search"></a> 
  # `GET` **/search** : search patent documents
 version: 2
 
@@ -62,13 +63,14 @@ parameters:
 |----|-----------|
 |pa*|patent's applicant id|
 |tecarea|patent tech area id|
-|txt|search text pattern|
 |pdfrom|starting date. Date format must match YYYYMMDD|
 |pdto|ending date. Format as above|
+|pn**|publication number|
 
 
 \* must be present, others are optional.
 
+\** if pn is present, all other parameters are ignored 
 
 responses:
 |Code|Description|
@@ -241,7 +243,7 @@ responses:
 
 response: a **binary stream** of data containing the image data.
 ----------------
- # `PUT` **/bookmark** : bookmark the document
+ # `PATCH` **/bookmark** : bookmark the document
 version: 2
 
 parameters:
@@ -255,3 +257,17 @@ responses:
 |Code|Description|
 |----|-----------|
 |200|Ok|
+----------------
+ # `GET` **/searchbookmark** (work in progress) : returns a list of results as the search method, but taken from user's bookmarks
+version: 2
+
+parameters: ---
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|400|Parameters are invalid or missing|
+
+responses content example:
+see [/search](#search)
