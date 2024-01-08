@@ -263,7 +263,7 @@ version: 2
 
 parameters:
 * If you wish to retrieve _all user's bookmarked documents_, just avoid specifying any parameters.
-* If you want to run a search, this method supports the same parameters as the [/search](#search)
+* ~~If you want to run a search, this method supports the same parameters as the [/search](#search)~~
 
 responses:
 |Code|Description|
