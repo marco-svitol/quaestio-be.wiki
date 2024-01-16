@@ -65,7 +65,7 @@ parameters:
 |tecarea|patent tech area id|
 |pdfrom|starting date. Date format must match YYYYMMDD|
 |pdto|ending date. Format as above|
-|pn**|publication number|
+|doc_num**|publication number|
 
 
 \* must be present, others are optional.
@@ -258,12 +258,12 @@ responses:
 |----|-----------|
 |200|Ok|
 ----------------
- # `GET` **/searchbookmark** (work in progress) : returns a list of results as the search method, but taken from user's bookmarks
+ # `GET` **/searchbookmark** : returns a list of results as the search method, but taken from user's bookmarks
 version: 2
 
 parameters:
 * If you wish to retrieve _all user's bookmarked documents_, just avoid specifying any parameters.
-* ~~If you want to run a search, this method supports the same parameters as the [/search](#search)~~
+* If you want to run a search, this method supports pdfrom, pdto and doc_num parameters (see [/search](#search))
 
 responses:
 |Code|Description|
