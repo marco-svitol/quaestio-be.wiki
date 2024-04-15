@@ -44,7 +44,18 @@ responses:
                     "name": "Motus perpetuus"
                 },
                 ...
-            ]
+            ],
+            "bmfolders": [
+                {
+                    "id": "1",
+                    "name": "Miei preferiti 1",
+                    "scope": "private"
+                },
+                {   "id": "2",
+                    "name": "Preferiti condivisi con organizzazione",
+                    "scope": "org"    
+                }
+            ] 
         },
         "userinfo":{
             "displayname": "acme",
@@ -88,6 +99,7 @@ responses content example:
       "abstract": "A machine to travel in the past and in the future",
       "applicant": "Emmmet INC.",
       "bookmark": true,
+      "note": "This is a personal note."
       "country": 'DE',
       "date": '20230602',
       "doc_num": "BR.112020019905.A2",
@@ -149,7 +161,14 @@ responses content example:
 |------------|-----------|
 |new|It's the first time this doc is shown in the results|
 |listed|This doc was already listed previously but not viewed|
-|viewed|This doc has already been opened| 
+|viewed|This doc has already been opened|
+
+|bookmark|Description|
+|------------|-----------|
+|0|No bookmark|
+|>0|Bookmark id|
+
+
 ----------------
  # `GET` **/opendoc** : returns URL to OPS original doc and list of available images (drawings)
 version: 2
@@ -242,6 +261,7 @@ responses:
 |200|Ok|
 
 response: a **binary stream** of data containing the image data.
+
 ----------------
  # `PATCH` **/bookmark** : bookmark the document
 version: 2
@@ -251,7 +271,7 @@ parameters:
 |Name|Description|
 |----|-----------|
 |doc_num|Document identification code|
-|bookmark|1 set bookmark, 0 removes bookmark
+|bookmark|0 removes bookmark, any other Id set the bookmark to the specific bookmark folder
 
 responses:
 |Code|Description|
@@ -273,3 +293,39 @@ responses:
 
 responses content example:
 see [/search](#search)
+
+----------------
+ # `PATCH` **/note** : modify the personal note value
+version: 2
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|doc_num|Document identification code|
+|note|note content. To remove a note just set this value to ""|
+
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|400|Parameters are invalid or missing|
+
+----------------
+ # `POST` **/bmfolder** : 
+version: 2
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|id|Bookmark folder id|
+|name|If set to "" removes the bm folder. Any other value sets the folder name if the bm folder id exists. If bmfolder id is not passed, a new bmfolder is created. |
+
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|400|Parameters are invalid or missing|
