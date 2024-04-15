@@ -99,7 +99,7 @@ responses content example:
       "abstract": "A machine to travel in the past and in the future",
       "applicant": "Emmmet INC.",
       "bookmark": true,
-      "note": "This is a personal note."
+      "notes": "This is a personal note."
       "country": 'DE',
       "date": '20230602',
       "doc_num": "BR.112020019905.A2",
@@ -295,7 +295,7 @@ responses content example:
 see [/search](#search)
 
 ----------------
- # `PATCH` **/note** : modify the personal note value
+ # `PATCH` **/notes** : modify the personal notes value
 version: 2
 
 parameters:
@@ -303,7 +303,7 @@ parameters:
 |Name|Description|
 |----|-----------|
 |doc_num|Document identification code|
-|note|note content. To remove a note just set this value to ""|
+|notes|note content. To remove a note just set this value to ""|
 
 
 responses:
