@@ -99,6 +99,7 @@ responses content example:
       "abstract": "A machine to travel in the past and in the future",
       "applicant": "Emmmet INC.",
       "bookmark": true,
+      "bmfolderid": "247552AE-5CF5-415D-8C69-2C69685CDBC6",
       "notes": "This is a personal note."
       "country": 'DE',
       "date": '20230602',
