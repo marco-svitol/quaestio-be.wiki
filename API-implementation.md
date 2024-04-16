@@ -48,19 +48,19 @@ responses:
         },
         "userinfo":{
             "displayname": "acme",
-            "logopath": 'https://core.windows.net/quaestio/logo_default',
-            "bmfolders": [
-                {
-                    "id": "1",
-                    "name": "Miei preferiti 1",
-                    "scope": "private"
-                },
-                {   "id": "2",
-                    "name": "Preferiti condivisi con organizzazione",
-                    "scope": "org"    
-                }
-            ] 
-        }
+            "logopath": 'https://core.windows.net/quaestio/logo_default'
+        },
+        "bmfolders": [
+            {
+                "id": "1",
+                "name": "Miei preferiti 1",
+                "scope": "private"
+            },
+            {   "id": "2",
+                "name": "Preferiti condivisi con organizzazione",
+                "scope": "org"    
+            }
+        ] 
     }
 ]
 ```
