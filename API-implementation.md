@@ -44,7 +44,11 @@ responses:
                     "name": "Motus perpetuus"
                 },
                 ...
-            ],
+            ]
+        },
+        "userinfo":{
+            "displayname": "acme",
+            "logopath": 'https://core.windows.net/quaestio/logo_default',
             "bmfolders": [
                 {
                     "id": "1",
@@ -56,10 +60,6 @@ responses:
                     "scope": "org"    
                 }
             ] 
-        },
-        "userinfo":{
-            "displayname": "acme",
-            "logopath": 'https://core.windows.net/quaestio/logo_default'
         }
     }
 ]
