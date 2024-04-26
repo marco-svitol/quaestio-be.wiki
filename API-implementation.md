@@ -330,3 +330,31 @@ responses:
 |----|-----------|
 |200|Ok|
 |400|Parameters are invalid or missing|
+----------------
+ # `PATCH` **/changepassword** : 
+version: 2
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|oldpassword|the old password|
+|newpassword|the new password*|
+
+*\*The new password should meet Auth0 "Good" level criteria for password strength that is:*
+
+*at least 8 characters including at least 3 of the following 4 types of characters:*
+
+- *a lower-case letter*
+- *an upper-case letter*
+- *a number*
+- *a special character (such as !@#$%^&*)
+
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|400| PasswordStrenghtError|
+|403| Wrong email or password| 
+
