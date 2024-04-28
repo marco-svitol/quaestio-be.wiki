@@ -272,7 +272,7 @@ parameters:
 |Name|Description|
 |----|-----------|
 |doc_num|Document identification code|
-|bookmark|0 removes bookmark, any other Id set the bookmark to the specific bookmark folder
+|bookmark|Pass a bmfolderid to set the bookmark to a specific category. You can get the list of bmfolders from the /userprofile API. The bmfolder ids are of type _UNIQUEIDENTIFIER_, but you can set this value to 0 to remove the bookmark.
 
 responses:
 |Code|Description|
@@ -321,20 +321,48 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|id|Bookmark folder id|
-|name|If set to "" removes the bm folder. Any other value sets the folder name if the bm folder id exists. If bmfolder id is not passed, a new bmfolder is created. |
+|id|Bookmark folder id. Note: you can't update or delete a default bmfolder. Default bmfolder Id always starts with 00000000- |
+|name|If set to "" deletes the bm folder. Any other value sets the folder name if the bm folder id exists. If bmfolder id is not passed, a new bmfolder is created. |
 
 
 responses:
+- Delete:
+```
+{
+    "action": "DELETE",
+    "bmfolderid": "5208A6B6-D1F9-4BD7-9056-91D104810F01"
+}
+```
+- Update:
+```
+{
+    "action": "UPDATE",
+    "bmfolderid": "5208A6B6-D1F9-4BD7-9056-91D104810F01"
+}
+```
+- Insert:
+```
+{
+    "action": "INSERT",
+    "bmfolderid": "5208A6B6-D1F9-4BD7-9056-91D104810F01"
+}
+```
 |Code|Description|
 |----|-----------|
 |200|Ok|
 |400|Parameters are invalid or missing|
+|403|can't modify or delete default bookmark folder 00000000-....
 ----------------
  # `PATCH` **/changepassword** : 
 version: 2
 
-parameters:
+body: 
+```
+{
+    "oldpassword": "theoldpassword",
+    "newpassword": "thenewpassword"
+}
+```
 
 |Name|Description|
 |----|-----------|
