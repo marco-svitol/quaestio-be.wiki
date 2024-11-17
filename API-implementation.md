@@ -103,7 +103,7 @@ responses content example:
       "notes": "This is a personal note."
       "country": 'DE',
       "date": '20230602',
-      "doc_num": "BR.112020019905.A2",
+      "doc_num": "BR112020019905A2",
       "familyid": "8256708",
       "invention_title" : "Time machine",
       "inventor_name" : "Emmett Brown",
@@ -115,46 +115,6 @@ responses content example:
       ...
     },
     ....
-    {
-        "userinfo": {
-            "throttling-control": [
-                [
-                    "idle"
-                ],
-                [
-                    "images",
-                    "green:200"
-                ],
-                [
-                    "inpadoc",
-                    "green:60,"
-                ],
-                [
-                    "other",
-                    "green:1000,"
-                ],
-                [
-                    "retrieval",
-                    "green:200,"
-                ],
-                [
-                    "search",
-                    "green:30"
-                ]
-            ],
-            "individualquotaperhour-used": "541368",
-            "registeredquotaperweek-used": "1567113"
-        }
-    },
-    {
-        "resultsinfo": {
-            "total_count" : "631",
-            "range": {
-                "begin": 1,
-                "end": 12
-            }
-        } 
-    }
 ]
 
 ```
@@ -178,7 +138,8 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|doc_num|Document identification code|
+|doc_num*|Document identification code|
+|familyid*|The same value as passed in the search results|
 
 responses:
 |Code|Description|
@@ -211,36 +172,7 @@ responses content example:
             "link": "published-data/images/WO/2023064419/PA/firstpage"
         }
         ...
-    ],
-    "userinfo": {
-        "throttling-control": [
-            [
-                "idle"
-            ],
-            [
-                "images",
-                "green:200"
-            ],
-            [
-                "inpadoc",
-                "green:60,"
-            ],
-            [
-                "other",
-                "green:1000,"
-            ],
-            [
-                "retrieval",
-                "green:200,"
-            ],
-            [
-                "search",
-                "green:30"
-            ]
-        ],
-        "individualquotaperhour-used": "278556",
-        "registeredquotaperweek-used": "6195630"
-     }
+    ]
   }
 ]
 
@@ -271,7 +203,7 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|doc_num|Document identification code|
+|familyid*|The same value as passed in the search results|
 |bookmark|Pass a bmfolderid to set the bookmark to a specific category. You can get the list of bmfolders from the /userprofile API. The bmfolder ids are of type _UNIQUEIDENTIFIER_, but you can set this value to 0 to remove the bookmark.
 
 responses:
@@ -303,7 +235,7 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|doc_num|Document identification code|
+|familyid*|The same value as passed in the search results|
 |notes|note content. To remove a note just set this value to ""|
 
 
