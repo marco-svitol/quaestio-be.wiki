@@ -139,7 +139,7 @@ parameters:
 |Name|Description|
 |----|-----------|
 |doc_num*|Document identification code|
-|familyid*|The same value as passed in the search results|
+|familyid*|The doc familiyid. Familyid of the doc is passed in the search results|
 
 responses:
 |Code|Description|
@@ -177,6 +177,22 @@ responses content example:
 ]
 
 ```
+----------------
+ # `PATCH` **/status** : modify the doc status
+version: 2
+
+parameters:
+
+|Name|Description|
+|----|-----------|
+|familyid*|The doc familiyid. Familyid of the doc is passed in the search results|
+|status*|Possible values are viewed, new
+
+responses:
+|Code|Description|
+|----|-----------|
+|200|Ok|
+|400|Parameters are invalid or missing|
  ----------------
  # `GET` **/firstpageClipping** : returns the modal image
 version: 2
@@ -203,7 +219,7 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|familyid*|The same value as passed in the search results|
+|familyid*|The doc familiyid. Familyid of the doc is passed in the search results|
 |bookmark|Pass a bmfolderid to set the bookmark to a specific category. You can get the list of bmfolders from the /userprofile API. The bmfolder ids are of type _UNIQUEIDENTIFIER_, but you can set this value to 0 to remove the bookmark.
 
 responses:
@@ -235,7 +251,7 @@ parameters:
 
 |Name|Description|
 |----|-----------|
-|familyid*|The same value as passed in the search results|
+|familyid*|The doc familiyid. Familyid of the doc is passed in the search results|
 |notes|note content. To remove a note just set this value to ""|
 
 
