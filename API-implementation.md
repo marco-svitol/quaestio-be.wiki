@@ -178,7 +178,7 @@ responses content example:
 
 ```
 ----------------
- # `PATCH` **/status** : modify the doc status
+ # `PATCH` **/docStatus** : modify the doc status
 version: 2
 
 parameters:
