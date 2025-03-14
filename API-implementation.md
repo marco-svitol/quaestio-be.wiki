@@ -44,7 +44,8 @@ responses:
                     "name": "Motus perpetuus"
                 },
                 ...
-            ]
+            ],
+            "all_applicants": "2018"
         },
         "userinfo":{
             "displayname": "acme",
